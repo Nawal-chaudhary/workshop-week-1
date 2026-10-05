@@ -1,20 +1,29 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Student Details</title>
-</head>
-<body>
+@extends('layouts.app')
 
-<h1>Student Details</h1>
+@section('title', 'Student Details')
 
-<p><strong>ID:</strong> {{ $student->id }}</p>
-<p><strong>Name:</strong> {{ $student->name }}</p>
-<p><strong>Email:</strong> {{ $student->email }}</p>
-<p><strong>Phone:</strong> {{ $student->phone }}</p>
-<p><strong>Address:</strong> {{ $student->address }}</p>
-<p><strong>Date of Birth:</strong> {{ $student->date_of_birth }}</p>
+@section('content')
+    <h1>Student Details</h1>
 
-<a href="/students">Back to Students</a>
+    <p><strong>ID:</strong> {{ $student->id }}</p>
+    <p><strong>Name:</strong> {{ $student->name }}</p>
+    <p><strong>Email:</strong> {{ $student->email }}</p>
+    <p><strong>Phone:</strong> {{ $student->phone }}</p>
+    <p><strong>Address:</strong> {{ $student->address }}</p>
 
-</body>
-</html>
+    <p>
+        <strong>Date of Birth:</strong>
+        {{ $student->date_of_birth?->format('d M Y') }}
+    </p>
+
+    <p>
+        <strong>Age:</strong>
+        {{ $student->age ?? 'Not available' }}
+    </p>
+
+    <a href="{{ route('students.edit', $student) }}">Edit Student</a>
+
+    <br>
+
+    <a href="{{ route('students.index') }}">Back to Students</a>
+@endsection
