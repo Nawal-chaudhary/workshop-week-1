@@ -21,6 +21,22 @@ class CourseController extends Controller
         ]);
     }
 
+    public function search(Request $request)
+    {
+        $search = $request->query('search');
+        $user = $request->user();
+
+        $query = $user->role === 'admin'
+            ? Course::latest()
+            : $user->courses()->latest();
+
+        if (!empty($search)) {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        return response()->json($query->get());
+    }
+
     public function create()
     {
         return view('course.create');
