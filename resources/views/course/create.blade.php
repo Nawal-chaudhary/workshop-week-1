@@ -1,99 +1,104 @@
+
 @extends('layouts.app')
 
 @section('title', 'Create Course')
 
 @section('content')
-    <h1>Create Course</h1>
+    <div class="w-full max-w-2xl mx-auto bg-white border border-gray-200 rounded-lg shadow-sm p-6">
+        <h1 class="text-2xl font-bold text-gray-900 mb-6">Create Course</h1>
 
-    @include('partials.errors')
+        @include('partials.errors')
 
-    <form action="{{ route('courses.store') }}" method="POST">
-        @csrf
+        <form action="{{ route('courses.store') }}" method="POST" class="space-y-4">
+            @csrf
 
-        <div>
-            <label for="name">Name</label>
-            <input
-                type="text"
-                id="name"
-                name="name"
-                value="{{ old('name') }}"
-            >
-        </div>
+            <div>
+                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ old('name') }}"
+                    class="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                >
+            </div>
 
-        <br>
+            <div>
+                <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="3"
+                    class="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                >{{ old('description') }}</textarea>
+            </div>
 
-        <div>
-            <label for="description">Description</label>
-            <textarea
-                id="description"
-                name="description"
-            >{{ old('description') }}</textarea>
-        </div>
-
-        <br>
-
-        <div>
-            <label for="duration">Duration</label>
-            <input
-                type="number"
-                id="duration"
-                name="duration"
-                value="{{ old('duration') }}"
-            >
-        </div>
-
-        <br>
-
-        <div>
-            <label for="fee">Fee</label>
-            <input
-                type="number"
-                step="0.01"
-                id="fee"
-                name="fee"
-                value="{{ old('fee') }}"
-            >
-        </div>
-
-        <br>
-
-        <div>
-            <label for="difficulty">Difficulty</label>
-
-            <select id="difficulty" name="difficulty">
-                @foreach(['Easy', 'Medium', 'Hard'] as $level)
-                    <option
-                        value="{{ $level }}"
-                        {{ old('difficulty') === $level ? 'selected' : '' }}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="duration" class="block text-sm font-medium text-gray-700 mb-1">Duration</label>
+                    <input
+                        type="number"
+                        id="duration"
+                        name="duration"
+                        value="{{ old('duration') }}"
+                        class="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                     >
-                        {{ $level }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
+                </div>
 
-        <br>
+                <div>
+                    <label for="fee" class="block text-sm font-medium text-gray-700 mb-1">Fee</label>
+                    <input
+                        type="number"
+                        step="0.01"
+                        id="fee"
+                        name="fee"
+                        value="{{ old('fee') }}"
+                        class="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                    >
+                </div>
+            </div>
 
-        <div>
-            <input type="hidden" name="is_active" value="0">
+            <div>
+                <label for="difficulty" class="block text-sm font-medium text-gray-700 mb-1">Difficulty</label>
+                <select
+                    id="difficulty"
+                    name="difficulty"
+                    class="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                >
+                    @foreach(['Easy', 'Medium', 'Hard'] as $level)
+                        <option
+                            value="{{ $level }}"
+                            {{ old('difficulty') === $level ? 'selected' : '' }}
+                        >
+                            {{ $level }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
 
-            <input
-                type="checkbox"
-                id="is_active"
-                name="is_active"
-                value="1"
-                {{ old('is_active', true) ? 'checked' : '' }}
-            >
+            <div class="flex items-center gap-2">
+                <input type="hidden" name="is_active" value="0">
+                <input
+                    type="checkbox"
+                    id="is_active"
+                    name="is_active"
+                    value="1"
+                    {{ old('is_active', true) ? 'checked' : '' }}
+                    class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                >
+                <label for="is_active" class="text-sm font-medium text-gray-700">Active</label>
+            </div>
 
-            <label for="is_active">Active</label>
-        </div>
-
-        <br>
-
-        <button type="submit">Create Course</button>
-    </form>
-
-    <br>
-
-    <a href="{{ route('courses.index') }}">Back to Courses</a>
+            <div class="pt-4 flex flex-wrap gap-3">
+                <button type="submit"
+                        class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-md transition cursor-pointer">
+                    Create Course
+                </button>
+                <a href="{{ route('courses.index') }}"
+                   class="inline-flex items-center justify-center bg-gray-200 hover:bg-gray-300 text-gray-800 text-sm font-medium px-4 py-2 rounded-md transition">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
 @endsection
